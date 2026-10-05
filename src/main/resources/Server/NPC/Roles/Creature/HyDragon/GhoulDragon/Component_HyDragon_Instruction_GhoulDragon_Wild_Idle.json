@@ -6,7 +6,18 @@
   "Parameters": {
     "WanderRadius": { "Value": 8 },
     "GroundDurationRange": { "Value": [10, 16] },
-    "AirDurationRange": { "Value": [12, 18] }
+    "AirDurationRange": { "Value": [45, 90] },
+    "FlightSpeed": { "Value": 9, "Description": "Maximum flight speed, used for the minimum cruise pace." },
+    "FlightWanderRadius": { "Value": 40 },
+    "FlightCruiseRelativeSpeed": { "Value": 0.35 },
+    "FlightCruiseMinSegmentTime": { "Value": 6 },
+    "FlightCruiseMaxSegmentTime": { "Value": 10 },
+    "FlightCruiseMaxHeadingChange": { "Value": 60 },
+    "KettleRadius": { "Value": 24 },
+    "KettleAltitudeRange": { "Value": [15, 28] },
+    "KettleCooldownRange": { "Value": [90, 180] },
+    "KettleDurationRange": { "Value": [45, 90] },
+    "KettleRelativeSpeed": { "Value": 0.5 }
   },
   "Content": {
     "Instructions": [
@@ -63,10 +74,26 @@
             ]
           },
           {
+            "$Comment": "Occasional soaring circles between cruise segments, as wild birds and miniwyverns do.",
+            "Reference": "Component_Tamework_Instruction_Flight_Kettle",
+            "Modify": {
+              "KettleEnabled": true,
+              "KettleRadius": { "Compute": "KettleRadius" },
+              "KettleAltitudeRange": { "Compute": "KettleAltitudeRange" },
+              "KettleCooldownRange": { "Compute": "KettleCooldownRange" },
+              "KettleDurationRange": { "Compute": "KettleDurationRange" },
+              "KettleRelativeSpeed": { "Compute": "KettleRelativeSpeed" }
+            }
+          },
+          {
+            "$Comment": "Long cruise segments with capped turns instead of short random hops.",
             "BodyMotion": {
               "Type": "WanderInCircle",
-              "Radius": { "Compute": "WanderRadius * 3" },
-              "RelativeSpeed": 0.3
+              "Radius": { "Compute": "FlightWanderRadius" },
+              "MaxHeadingChange": { "Compute": "FlightCruiseMaxHeadingChange" },
+              "MinWalkTime": { "Compute": "FlightCruiseMinSegmentTime" },
+              "MaxWalkTime": { "Compute": "FlightCruiseMaxSegmentTime" },
+              "RelativeSpeed": { "Compute": "max(FlightCruiseRelativeSpeed, 4 / FlightSpeed)" }
             }
           }
         ]
