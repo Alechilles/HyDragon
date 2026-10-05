@@ -14,7 +14,7 @@
     "FlightCruiseMaxSegmentTime": { "Value": 10 },
     "FlightCruiseMaxHeadingChange": { "Value": 60 },
     "KettleRadius": { "Value": 24 },
-    "KettleAltitudeRange": { "Value": [15, 28] },
+    "KettleAltitudeRange": { "Value": [19, 35] },
     "KettleCooldownRange": { "Value": [90, 180] },
     "KettleDurationRange": { "Value": [45, 90] },
     "KettleRelativeSpeed": { "Value": 0.5 }

@@ -19,6 +19,14 @@
       "Value": true,
       "Description": "Cruise and soar while idle on the flight controller instead of running grounded idle behavior in the air."
     },
+    "FlightMinHeightOverGround": {
+      "Value": 8,
+      "Description": "Lowest height over ground the dragon holds while wandering in flight."
+    },
+    "FlightMaxHeightOverGround": {
+      "Value": 25,
+      "Description": "Highest height over ground the dragon holds while wandering in flight."
+    },
     "FlightWanderRadius": {
       "Value": 40,
       "Description": "Airborne wander radius around the home point."
@@ -623,8 +631,8 @@
       "MaxClimbSpeed": 10,
       "MinAirSpeed": 0,
       "Acceleration": 6,
-      "MinHeightOverGround": 8,
-      "MaxHeightOverGround": 25,
+      "MinHeightOverGround": { "Compute": "FlightMinHeightOverGround" },
+      "MaxHeightOverGround": { "Compute": "FlightMaxHeightOverGround" },
       "MaxRollAngle": 70,
       "MaxTurnSpeed": 180,
       "DesiredAltitudeWeight": 0.8,
