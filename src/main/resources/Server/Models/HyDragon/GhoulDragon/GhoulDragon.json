@@ -311,7 +311,7 @@
     "Hurt": {
       "Animations": [
         {
-          "Animation": "NPC/HyDragon/GhoulDragon/Animations/Hurt_Drown.blockyanim",
+          "Animation": "NPC/HyDragon/GhoulDragon/Animations/Hurt.blockyanim",
           "Looping": false,
           "BlendingDuration": 0.1,
           "SoundEventId": "SFX_Rex_Hurt"
