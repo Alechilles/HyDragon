@@ -12,7 +12,7 @@
     "WanderRadius": 20,
     "ViewRange": 42,
     "HearingRange": 30,
-    "FlightMinHeightOverGround": 10,
+    "FlightMinHeightOverGround": 20,
     "FlightMaxHeightOverGround": 31,
     "FlightWanderRadius": 80,
     "KettleAltitudeRange": [19, 35],

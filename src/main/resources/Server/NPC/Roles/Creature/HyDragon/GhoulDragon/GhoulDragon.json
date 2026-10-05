@@ -13,7 +13,7 @@
     "IdleFlightWander": false,
     "ViewRange": 42,
     "HearingRange": 30,
-    "FlightMinHeightOverGround": 10,
+    "FlightMinHeightOverGround": 20,
     "FlightMaxHeightOverGround": 31,
     "DropList": "Drop_GhoulDragon",
     "MaxSpeed": 7,
