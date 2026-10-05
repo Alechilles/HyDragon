@@ -8,7 +8,7 @@
     "GroundDurationRange": { "Value": [10, 16] },
     "AirDurationRange": { "Value": [45, 90] },
     "FlightSpeed": { "Value": 9, "Description": "Maximum flight speed, used for the minimum cruise pace." },
-    "FlightWanderRadius": { "Value": 40 },
+    "FlightWanderRadius": { "Value": 80 },
     "FlightCruiseRelativeSpeed": { "Value": 0.35 },
     "FlightCruiseMinSegmentTime": { "Value": 6 },
     "FlightCruiseMaxSegmentTime": { "Value": 10 },
