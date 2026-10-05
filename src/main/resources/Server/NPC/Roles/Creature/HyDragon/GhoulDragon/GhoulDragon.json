@@ -10,6 +10,7 @@
     "AttitudeGroup": "PredatorsBig",
     "WanderRadius": 8,
     "WakingIdleBehaviorComponent": "Component_HyDragon_Instruction_GhoulDragon_Wild_Idle",
+    "IdleFlightWander": false,
     "ViewRange": 36,
     "HearingRange": 24,
     "DropList": "Drop_GhoulDragon",
