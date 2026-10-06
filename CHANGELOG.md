@@ -22,7 +22,7 @@ Requires Alec's Tamework 5.0.0 or later.
 
 - All dragons and Miniwyverns, both wild and tamed, no longer naturally regenerate health while fighting. Normal regeneration resumes after disengaging.
 
-- Wild Miniwyverns now use distant beacon encounters with 30-60 minute real-time cooldowns (empty rounds temporarily disabled for spawn testing). Successful rounds spawn one single-variant flock of 3-6; beacons do not assign players as combat targets.
+- Wild Miniwyverns now use distant beacon encounters with a 50% chance of an empty round and 30-60 minute real-time cooldowns. Successful rounds spawn one single-variant flock of 3-6; beacons do not assign players as combat targets.
 
 - Moved Ghoul Dragons, Nordic Drakes, and all Hydra variants to native spawn beacons for rarer encounters: one dragon per beacon, a 1-3 minute initial delay, and a 15-25 minute real-time respawn cooldown. Fire and Winged Toxic Hydras share one beacon limit. Ghoul Dragons retain day and night Zone 2 spawning. Existing wild dragons remain until normal despawn.
 

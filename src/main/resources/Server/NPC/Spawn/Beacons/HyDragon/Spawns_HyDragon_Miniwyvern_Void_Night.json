@@ -43,16 +43,16 @@
   "MinDistanceFromPlayer": 40,
   "MaxSpawnedNPCs": 1,
   "ConcurrentSpawnsRange": [
-    1,
+    0,
     1
   ],
   "InitialSpawnDelayRange": [
-    60,
-    180
+    5,
+    10
   ],
   "SpawnAfterRealTimeRange": [
-    "PT30M",
-    "PT1H"
+    "PT20S",
+    "PT20S"
   ],
   "BeaconVacantDespawnGameTime": "PT1H",
   "BeaconRadius": 200,
