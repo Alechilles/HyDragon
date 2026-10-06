@@ -17,12 +17,12 @@
     1
   ],
   "InitialSpawnDelayRange": [
-    5,
-    10
+    60,
+    180
   ],
   "SpawnAfterRealTimeRange": [
-    "PT20S",
-    "PT20S"
+    "PT30M",
+    "PT1H"
   ],
   "BeaconVacantDespawnGameTime": "PT1H",
   "BeaconRadius": 200,
