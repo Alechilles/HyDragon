@@ -22,6 +22,10 @@
       "Value": 12,
       "Description": "Maximum flight speed"
     },
+    "OutOfCombatRegenDelayRange": {
+      "Value": [ 120, 120 ],
+      "Description": "Seconds after leaving combat before natural health regeneration resumes."
+    },
     "MaxHealth": {
       "Value": 40,
       "Description": "Max health for the NPC"
@@ -354,7 +358,7 @@
   ],
   "Instructions": [
     {
-      "$Comment": "Disable natural health regeneration while engaged; restore it after disengaging.",
+      "$Comment": "Disable natural health regeneration while engaged; restore it once the out-of-combat delay has run out.",
       "Continue": true,
       "Instructions": [
         {
@@ -375,12 +379,24 @@
             {
               "Type": "SetHealthRegen",
               "EnableRegen": false
+            },
+            {
+              "Type": "TimerStart",
+              "Name": "HD_Regen_Lockout",
+              "StartValueRange": { "Compute": "OutOfCombatRegenDelayRange" },
+              "RestartValueRange": { "Compute": "OutOfCombatRegenDelayRange" }
+            },
+            {
+              "Type": "TimerRestart",
+              "Name": "HD_Regen_Lockout"
             }
           ]
         },
         {
           "Sensor": {
-            "Type": "Any"
+            "Type": "Timer",
+            "Name": "HD_Regen_Lockout",
+            "State": "Stopped"
           },
           "Actions": [
             {

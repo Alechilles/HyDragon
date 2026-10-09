@@ -2,6 +2,12 @@
 
 All notable player-facing changes to HyDragon are documented here.
 
+## Unreleased
+
+### Fixed
+
+- Wild dragons, Hydras, and Miniwyverns no longer heal back up as soon as a fight pauses. Natural regeneration now resumes two minutes after they leave combat, and wild dragons and Hydras no longer heal to full on returning home.
+
 ## 1.4.0 - Ghoul Dragon and Tamework 5 - 2026-10-04
 
 Requires Alec's Tamework 5.0.0 or later.
