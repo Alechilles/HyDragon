@@ -78,7 +78,7 @@ tasks.named('jar') {
 }
 
 tasks.named('shadowJar', ShadowJar) {
-    archiveFileName = "HyDragon v${project.version}.jar"
+    archiveFileName = "HyDragon-v${project.version}.jar"
     archiveClassifier = ''
     manifest {
         attributes(
