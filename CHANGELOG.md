@@ -4,6 +4,10 @@ All notable player-facing changes to HyDragon are documented here.
 
 ## Unreleased
 
+### Added
+
+- Dragons, Hydras, Rock Drakes and Miniwyverns support Tamework's companion card: **Ride** and **Pet** are buttons on the card. Riding from the card does not need crouching, but still needs the Flightmaster's Talisman in hand where riding does. With the card on, F with an empty hand opens the card instead of petting.
+
 ### Fixed
 
 - Wild dragons, Hydras, and Miniwyverns no longer heal back up as soon as a fight pauses. Natural regeneration now resumes two minutes after they leave combat, and wild dragons and Hydras no longer heal to full on returning home.
