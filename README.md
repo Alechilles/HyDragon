@@ -1,6 +1,6 @@
 # HyDragon
 
-Requires **Alec's Tamework 4.2.0 or later**.
+Requires **Alec's Tamework 5.10.0 or later**.
 
 ### Raise dragons. Master the elements. Rule the skies.
 
