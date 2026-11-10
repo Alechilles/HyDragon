@@ -2,11 +2,15 @@
 
 All notable player-facing changes to HyDragon are documented here.
 
-## Unreleased
+## 1.5.0 - Companion Inspect - 2026-11-10
 
 ### Added
 
-- Dragons, Hydras, Rock Drakes and Miniwyverns support Tamework's companion card: **Ride** and **Pet** are buttons on the card. Riding from the card does not need crouching, but still needs the Flightmaster's Talisman in hand where riding does. With the card on, F with an empty hand opens the card instead of petting.
+- Dragons, Hydras, Rock Drakes and Miniwyverns support Tamework's Companion Inspect: **Ride** and **Pet** are buttons on the panel. Riding from it does not need crouching, but still needs the Flightmaster's Talisman in hand where riding does. With Inspect chosen for F, F with an empty hand opens Companion Inspect instead of petting; use its **Pet** button.
+
+### Changed
+
+- Requires Alec's Tamework! 5.10.0 or newer.
 
 ### Fixed
 
