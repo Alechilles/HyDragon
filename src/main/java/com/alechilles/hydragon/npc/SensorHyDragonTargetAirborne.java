@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionControllerFly;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.sensorinfo.InfoProvider;
@@ -35,7 +35,7 @@ final class SensorHyDragonTargetAirborne extends TameworkSensorBase {
         if (mounted != null && mounted.getMountedToEntity() != null && mounted.getMountedToEntity().isValid()) {
             target = mounted.getMountedToEntity();
         }
-        var npc = store.getComponent(target, NPCEntity.getComponentType());
+        var npc = store.getComponent(target, NPCComponent.getComponentType());
         if (npc != null && npc.getRole() != null) {
             var controller = npc.getRole().getActiveMotionController();
             return controller instanceof MotionControllerFly && !controller.onGround() && !controller.inWater();

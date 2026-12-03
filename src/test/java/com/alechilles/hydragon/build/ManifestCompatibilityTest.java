@@ -28,16 +28,13 @@ class ManifestCompatibilityTest {
 
         SemverRange range = SemverRange.fromString(serverVersionRange);
 
-        assertAccepted(range, "0.5.0");
-        assertAccepted(range, "0.5.6");
-        assertAccepted(range, "0.5.7");
-        assertAccepted(range, "0.6.0");
-        assertRejected(range, "0.4.9");
-        assertRejected(range, "0.6.0-pre.11");
-        assertAccepted(range, "0.7.0-pre.4");
-        assertAccepted(range, "0.7.0");
-        assertRejected(range, "0.7.0-pre.3");
-        assertRejected(range, "0.8.0");
+        // This branch targets Hytale 0.8 only: its NPC API does not exist on 0.7.
+        assertAccepted(range, "0.8.0-pre.8");
+        assertAccepted(range, "0.8.0");
+        assertAccepted(range, "0.8.3");
+        assertRejected(range, "0.7.7");
+        assertRejected(range, "0.8.0-pre.7");
+        assertRejected(range, "0.9.0");
     }
 
     private static void assertAccepted(SemverRange range, String version) {

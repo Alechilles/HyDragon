@@ -40,7 +40,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
@@ -134,7 +134,7 @@ public final class HytaleMiniwyvernAbilityWorldDispatcher implements MiniwyvernA
 
         @Override
         public Optional<Target> hostileTarget(double maximumRange) {
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             Role role = npc == null ? null : npc.getRole();
             MarkedEntitySupport markedEntities = HytaleNpcSupportAccess.markedEntitySupport(
                     role, npcRef, store);
@@ -162,7 +162,7 @@ public final class HytaleMiniwyvernAbilityWorldDispatcher implements MiniwyvernA
             if (!valid(npcRef) || maximumTargets <= 0 || !Double.isFinite(maximumRange) || maximumRange < 0.0D) {
                 return List.of();
             }
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             TransformComponent transform = store.getComponent(npcRef, TransformComponent.getComponentType());
             SpatialResource<Ref<EntityStore>, EntityStore> spatial =
                     store.getResource(EntityModule.get().getEntitySpatialResourceType());
@@ -193,7 +193,7 @@ public final class HytaleMiniwyvernAbilityWorldDispatcher implements MiniwyvernA
 
         @Override
         public Optional<String> companionRoleId() {
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             String roleId = npc == null ? null : npc.getRoleName();
             return roleId == null || roleId.isBlank() ? Optional.empty() : Optional.of(roleId);
         }
@@ -499,7 +499,7 @@ public final class HytaleMiniwyvernAbilityWorldDispatcher implements MiniwyvernA
             Ref<EntityStore> target = resolve(targetUuid);
             UUID targetOwner = valid(target) ? resolveOwner(target) : null;
             if (ownerUuid.equals(targetOwner)) return true;
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             Role role = npc == null ? null : npc.getRole();
             WorldSupport worldSupport = HytaleNpcSupportAccess.worldSupport(role, npcRef, store);
             if (role == null || worldSupport == null || !valid(target)) return true;
