@@ -28,15 +28,12 @@ class ManifestCompatibilityTest {
 
         SemverRange range = SemverRange.fromString(serverVersionRange);
 
-        // One jar serves Hytale 0.7 and 0.8, including the 0.8 pre-releases.
-        assertAccepted(range, "0.7.0");
-        assertAccepted(range, "0.7.7");
-        assertAccepted(range, "0.8.0-pre.1");
+        // This build is for Hytale 0.8 only: it needs Tamework 6, which is 0.8 only.
         assertAccepted(range, "0.8.0-pre.8");
         assertAccepted(range, "0.8.0");
         assertAccepted(range, "0.8.3");
-        assertRejected(range, "0.6.8");
-        assertRejected(range, "0.9.0-pre.1");
+        assertRejected(range, "0.7.7");
+        assertRejected(range, "0.8.0-pre.7");
         assertRejected(range, "0.9.0");
     }
 
