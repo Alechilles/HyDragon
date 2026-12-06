@@ -2,12 +2,12 @@ package com.alechilles.hydragon.npc;
 
 import com.alechilles.alecstamework.npc.compat.NpcSupportAccess;
 import com.alechilles.alecstamework.npc.sensors.TameworkSensorBase;
+import com.alechilles.hydragon.compat.HytaleNpcSupportAccess;
 import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionControllerFly;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.sensorinfo.InfoProvider;
@@ -35,9 +35,9 @@ final class SensorHyDragonTargetAirborne extends TameworkSensorBase {
         if (mounted != null && mounted.getMountedToEntity() != null && mounted.getMountedToEntity().isValid()) {
             target = mounted.getMountedToEntity();
         }
-        var npc = store.getComponent(target, NPCComponent.getComponentType());
-        if (npc != null && npc.getRole() != null) {
-            var controller = npc.getRole().getActiveMotionController();
+        Role targetRole = HytaleNpcSupportAccess.role(target, store);
+        if (targetRole != null) {
+            var controller = targetRole.getActiveMotionController();
             return controller instanceof MotionControllerFly && !controller.onGround() && !controller.inWater();
         }
         var movement = store.getComponent(target, MovementStatesComponent.getComponentType());

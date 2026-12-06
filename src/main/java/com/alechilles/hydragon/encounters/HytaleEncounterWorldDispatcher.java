@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.components.NPCComponent;
+import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.spawning.ISpawnableWithModel;
 import com.hypixel.hytale.server.spawning.SpawnTestResult;
@@ -197,12 +197,11 @@ public final class HytaleEncounterWorldDispatcher implements EncounterWorldDispa
         public boolean applyGroundedState(UUID targetNpcUuid, String groundedState, String groundedEffectId) {
             Ref<EntityStore> target = world.getEntityRef(targetNpcUuid);
             if (!valid(target)) return false;
-            NPCComponent npc = store.getComponent(target, NPCComponent.getComponentType());
-            StateSupport states = npc == null || npc.getRole() == null
-                    ? null : HytaleNpcSupportAccess.stateSupport(npc.getRole(), target, store);
+            Role role = HytaleNpcSupportAccess.role(target, store);
+            StateSupport states = role == null ? null : HytaleNpcSupportAccess.stateSupport(target, store);
             EntityEffect effect = EntityEffect.getAssetMap().getAsset(groundedEffectId);
             EffectControllerComponent effects = store.getComponent(target, EffectControllerComponent.getComponentType());
-            if (npc == null || states == null || effect == null || effects == null
+            if (role == null || states == null || effect == null || effects == null
                     || states.getStateHelper().getStateIndex(groundedState) < 0) {
                 return false;
             }
@@ -216,8 +215,8 @@ public final class HytaleEncounterWorldDispatcher implements EncounterWorldDispa
         public boolean isGrounded(UUID targetNpcUuid) {
             Ref<EntityStore> target = world.getEntityRef(targetNpcUuid);
             if (!valid(target)) return false;
-            NPCComponent npc = store.getComponent(target, NPCComponent.getComponentType());
-            return npc != null && npc.getRole() != null && npc.getRole().isOnGround();
+            Role role = HytaleNpcSupportAccess.role(target, store);
+            return role != null && role.isOnGround();
         }
 
         @Override

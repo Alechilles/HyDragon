@@ -1,6 +1,8 @@
 package com.alechilles.hydragon.compat;
 
+import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentAccessor;
+import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.role.Role;
@@ -12,117 +14,115 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
 /**
- * Reads NPC role support through the active Hytale API generation.
+ * Reads NPC role state on Hytale 0.7 and 0.8 from one jar.
  *
- * <p>Update 6 moved state, marked-entity, and world support into ECS components. The
- * old Role getters still exist in 0.5.7, so this boundary binds only the methods that
- * belong to the detected generation. No Update 6-only class is linked by name.</p>
+ * <p>The role lives on {@code NPCEntity} in 0.7 and on {@code NPCComponent} in 0.8, where
+ * {@code NPCEntity} is an empty shell. The component class and its getters are bound once by
+ * name, so neither engine links a class that only the other one has. Role support (state,
+ * marked entities, world) is an ECS component with the same API on both engines.</p>
  */
 public final class HytaleNpcSupportAccess {
-    private static final String UPDATE_6_MARKER =
-            "com.hypixel.hytale.server.npc.instructions.ExecutionSupport";
-    private static final boolean UPDATE_6 = detectsUpdate6();
+    private static final String NPC_COMPONENT_0_8 = "com.hypixel.hytale.server.npc.components.NPCComponent";
+    private static final String NPC_ENTITY_0_7 = "com.hypixel.hytale.server.npc.entities.NPCEntity";
 
-    private static final MethodHandle LEGACY_STATE_SUPPORT = bindLegacy(
-            "getStateSupport", StateSupport.class);
-    private static final MethodHandle LEGACY_MARKED_ENTITY_SUPPORT = bindLegacy(
-            "getMarkedEntitySupport", MarkedEntitySupport.class);
-    private static final MethodHandle LEGACY_WORLD_SUPPORT = bindLegacy(
-            "getWorldSupport", WorldSupport.class);
-
-    private static final MethodHandle ECS_STATE_SUPPORT = bindEcs(
-            StateSupport.class);
-    private static final MethodHandle ECS_MARKED_ENTITY_SUPPORT = bindEcs(
-            MarkedEntitySupport.class);
-    private static final MethodHandle ECS_WORLD_SUPPORT = bindEcs(
-            WorldSupport.class);
+    private static final Class<?> NPC_CLASS = npcClass();
+    private static final MethodHandle NPC_COMPONENT_TYPE = bind("getComponentType", null);
+    private static final MethodHandle NPC_ROLE = bind("getRole", Role.class);
+    private static final MethodHandle NPC_ROLE_NAME = bind("getRoleName", String.class);
 
     private HytaleNpcSupportAccess() {
     }
 
     /**
-     * Returns the state support for an NPC, or {@code null} when the role/reference is
-     * unavailable or the active API cannot read it.
+     * Returns the role of a loaded NPC, or {@code null} when the reference is not a live NPC.
      */
-    public static StateSupport stateSupport(
-            Role role, Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        return access(role, ref, accessor, LEGACY_STATE_SUPPORT, ECS_STATE_SUPPORT, StateSupport.class);
+    public static Role role(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        Object npc = npc(ref, accessor);
+        if (npc == null) return null;
+        try {
+            return (Role) NPC_ROLE.invokeExact(npc);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    /**
+     * Returns the role id of a loaded NPC, or {@code null} when the reference is not a live NPC.
+     */
+    public static String roleName(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        Object npc = npc(ref, accessor);
+        if (npc == null) return null;
+        try {
+            return (String) NPC_ROLE_NAME.invokeExact(npc);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    /**
+     * Returns the state support for an NPC, or {@code null} when the reference is unavailable.
+     */
+    public static StateSupport stateSupport(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        return live(ref, accessor) ? accessor.getComponent(ref, StateSupport.getComponentType()) : null;
     }
 
     /**
      * Returns marked-entity support for an NPC, or {@code null} when it is unavailable.
      */
     public static MarkedEntitySupport markedEntitySupport(
-            Role role, Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        return access(role, ref, accessor, LEGACY_MARKED_ENTITY_SUPPORT,
-                ECS_MARKED_ENTITY_SUPPORT, MarkedEntitySupport.class);
+            Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        return live(ref, accessor) ? accessor.getComponent(ref, MarkedEntitySupport.getComponentType()) : null;
     }
 
     /**
      * Returns world support for an NPC, or {@code null} when it is unavailable.
      */
-    public static WorldSupport worldSupport(
-            Role role, Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        return access(role, ref, accessor, LEGACY_WORLD_SUPPORT, ECS_WORLD_SUPPORT, WorldSupport.class);
+    public static WorldSupport worldSupport(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        return live(ref, accessor) ? accessor.getComponent(ref, WorldSupport.getComponentType()) : null;
     }
 
-    static boolean isUpdate6() {
-        return UPDATE_6;
+    static boolean usesNpcComponent() {
+        return NPC_CLASS.getName().equals(NPC_COMPONENT_0_8);
     }
 
-    private static <T> T access(
-            Role role,
-            Ref<EntityStore> ref,
-            ComponentAccessor<EntityStore> accessor,
-            MethodHandle legacy,
-            MethodHandle ecs,
-            Class<T> type) {
-        if (UPDATE_6) {
-            // The Update 6 component accessors require a live reference and accessor. Check both
-            // before invoking the handle so an unloaded NPC remains an ordinary missing support.
-            if (ref == null || !ref.isValid() || accessor == null || ecs == null) return null;
-            try {
-                Object support = ecs.invoke(ref, accessor);
-                return type.cast(support);
-            } catch (Throwable ignored) {
-                return null;
-            }
-        }
-        if (role == null || legacy == null) return null;
+    private static boolean live(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        return ref != null && ref.isValid() && accessor != null;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static Object npc(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        if (!live(ref, accessor)) return null;
+        ComponentType type;
         try {
-            Object support = legacy.invoke(role);
-            return type.cast(support);
+            type = (ComponentType) NPC_COMPONENT_TYPE.invokeExact();
         } catch (Throwable ignored) {
             return null;
         }
+        return type == null ? null : accessor.getComponent(ref, (ComponentType<EntityStore, Component<EntityStore>>) type);
     }
 
-    private static boolean detectsUpdate6() {
+    private static Class<?> npcClass() {
+        ClassLoader loader = HytaleNpcSupportAccess.class.getClassLoader();
         try {
-            Class.forName(UPDATE_6_MARKER, false, HytaleNpcSupportAccess.class.getClassLoader());
-            return true;
-        } catch (ClassNotFoundException | LinkageError ignored) {
-            return false;
+            return Class.forName(NPC_COMPONENT_0_8, false, loader);
+        } catch (ClassNotFoundException | LinkageError notOnThisEngine) {
+            try {
+                return Class.forName(NPC_ENTITY_0_7, false, loader);
+            } catch (ClassNotFoundException exception) {
+                throw new ExceptionInInitializerError(exception);
+            }
         }
     }
 
-    private static MethodHandle bindLegacy(String methodName, Class<?> returnType) {
-        if (UPDATE_6) return null;
+    private static MethodHandle bind(String methodName, Class<?> returnType) {
         try {
-            return MethodHandles.publicLookup().findVirtual(
-                    Role.class, methodName, MethodType.methodType(returnType));
-        } catch (NoSuchMethodException | IllegalAccessException exception) {
-            throw new ExceptionInInitializerError(exception);
-        }
-    }
-
-    private static MethodHandle bindEcs(Class<?> supportType) {
-        if (!UPDATE_6) return null;
-        try {
-            return MethodHandles.publicLookup().findStatic(
-                    supportType,
-                    "get",
-                    MethodType.methodType(supportType, Ref.class, ComponentAccessor.class));
+            MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+            if (returnType == null) {
+                return lookup.findStatic(NPC_CLASS, methodName, MethodType.methodType(ComponentType.class))
+                        .asType(MethodType.methodType(ComponentType.class));
+            }
+            return lookup.findVirtual(NPC_CLASS, methodName, MethodType.methodType(returnType))
+                    .asType(MethodType.methodType(returnType, Object.class));
         } catch (NoSuchMethodException | IllegalAccessException exception) {
             throw new ExceptionInInitializerError(exception);
         }
