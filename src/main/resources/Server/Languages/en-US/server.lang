@@ -851,7 +851,7 @@ messages.status.diagnostic.config.referencesMissingSpecies=Encounter {encounter}
 messages.status.diagnostic.config.wildRoleRequired=WildRoleIds must contain at least one full-dragon role.
 messages.status.diagnostic.config.miniwyvernWildRole=Miniwyvern is Soul Bond-exclusive and cannot be a full-dragon wild role.
 messages.status.diagnostic.config.roleIdMapping=RoleId must map the form to its tamed role.
-messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode must be AVATAR_FLIGHT for high-altitude encounters.
+messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode must be MOUNTED_FLIGHT for high-altitude encounters.
 messages.status.diagnostic.config.globalLimit=Admission.GlobalLimit must be positive and at least PerRegionLimit.
 messages.status.diagnostic.config.buildupSources=Grounding.BuildupSourceIds must declare a lure source followed by at least one stagger source.
 messages.status.diagnostic.config.lightningPassiveEffect=Lightning requires {effect} in PassiveEffects.
@@ -907,7 +907,7 @@ messages.status.diagnostic.config.referencesMissingEncounter=Dragon species {spe
 messages.status.diagnostic.config.blankRole=WildRoleIds contains a blank role.
 messages.status.diagnostic.config.blankValues=ParticleAndSoundIds cannot contain blank values.
 messages.status.diagnostic.config.finiteAltitudeRange=RegionsAndAltitude requires finite MinY <= MaxY.
-messages.status.diagnostic.config.mountModeOptions=Mount.Mode must be one of: NONE, GROUND, AVATAR_FLIGHT.
+messages.status.diagnostic.config.mountModeOptions=Mount.Mode must be one of: NONE, GROUND, MOUNTED_FLIGHT.
 messages.status.diagnostic.config.weatherModeOptions=WeatherPredicate.Mode must be AnyOf or AllOf.
 messages.status.diagnostic.config.siphonCooldownMinimum=SiphonCooldownMs must be at least {minimum} for a siphon.
 messages.status.diagnostic.config.duplicateRoleId=RoleId {roleId} is used by both {firstArchetype} and {secondArchetype}.

@@ -14,7 +14,7 @@
       "Tier": 1,
       "Branch": "hydragon.talents.toxic_hydra.branch.plaguewing",
       "PointCost": 1,
-      "Effects": [{"EffectKey": "AvatarFlightVigourCapacityMultiplier", "Multiplier": 1.15}]
+      "Effects": [{"EffectKey": "MountedFlightVigourCapacityMultiplier", "Multiplier": 1.15}]
     },
     {
       "Id": "ToxicHydra_CausticCurrent",
@@ -25,7 +25,7 @@
       "Branch": "hydragon.talents.toxic_hydra.branch.plaguewing",
       "PointCost": 2,
       "RequiresTalentIds": ["ToxicHydra_VirulentLift"],
-      "Effects": [{"EffectKey": "AvatarFlightVigourRechargeRateMultiplier", "Multiplier": 1.15}]
+      "Effects": [{"EffectKey": "MountedFlightVigourRechargeRateMultiplier", "Multiplier": 1.15}]
     },
     {
       "Id": "ToxicHydra_Venomwake",
@@ -36,7 +36,7 @@
       "Branch": "hydragon.talents.toxic_hydra.branch.plaguewing",
       "PointCost": 2,
       "RequiresTalentIds": ["ToxicHydra_VirulentLift"],
-      "Effects": [{"EffectKey": "AvatarFlightForwardBoostCostMultiplier", "Multiplier": 0.88}]
+      "Effects": [{"EffectKey": "MountedFlightForwardBoostCostMultiplier", "Multiplier": 0.88}]
     },
     {
       "Id": "ToxicHydra_MiasmaMantle",
@@ -47,7 +47,7 @@
       "Branch": "hydragon.talents.toxic_hydra.branch.plaguewing",
       "PointCost": 3,
       "RequiresTalentIds": ["ToxicHydra_CausticCurrent"],
-      "Effects": [{"EffectKey": "AvatarFlightGlideSinkMultiplier", "Multiplier": 0.86}]
+      "Effects": [{"EffectKey": "MountedFlightGlideSinkMultiplier", "Multiplier": 0.86}]
     },
     {
       "Id": "ToxicHydra_BlightSurge",
@@ -58,7 +58,7 @@
       "Branch": "hydragon.talents.toxic_hydra.branch.plaguewing",
       "PointCost": 3,
       "RequiresTalentIds": ["ToxicHydra_Venomwake"],
-      "Effects": [{"EffectKey": "AvatarFlightForwardBoostImpulseMultiplier", "Multiplier": 1.15}]
+      "Effects": [{"EffectKey": "MountedFlightForwardBoostImpulseMultiplier", "Multiplier": 1.15}]
     },
     {
       "Id": "ToxicHydra_PlagueSovereign",
@@ -70,8 +70,8 @@
       "PointCost": 4,
       "RequiresTalentIds": ["ToxicHydra_MiasmaMantle", "ToxicHydra_BlightSurge"],
       "Effects": [
-        {"EffectKey": "AvatarFlightVigourCapacityMultiplier", "Multiplier": 1.10},
-        {"EffectKey": "AvatarFlightClimbLiftMultiplier", "Multiplier": 1.12}
+        {"EffectKey": "MountedFlightVigourCapacityMultiplier", "Multiplier": 1.10},
+        {"EffectKey": "MountedFlightClimbLiftMultiplier", "Multiplier": 1.12}
       ]
     },
     {

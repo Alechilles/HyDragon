@@ -853,13 +853,13 @@ messages.status.diagnostic.config.referencesMissingSpecies=Begegnung {encounter}
 messages.status.diagnostic.config.wildRoleRequired=WildRoleIds müssen mindestens eine Rolle eines ausgewachsenen Drachen enthalten.
 messages.status.diagnostic.config.miniwyvernWildRole=Miniwyvern sind exklusiv an die Seelenbindung gebunden und können keine WildRole für ausgewachsene Drachen sein.
 messages.status.diagnostic.config.roleIdMapping=RoleId muss die Form ihrer gezähmten Rolle zuordnen.
-messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode muss bei Begegnungen in großer Höhe AVATAR_FLIGHT sein.
+messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode muss bei Begegnungen in großer Höhe MOUNTED_FLIGHT sein.
 messages.status.diagnostic.config.globalLimit=Admission.GlobalLimit muss positiv und mindestens so hoch wie PerRegionLimit sein.
 messages.status.diagnostic.config.buildupSources=Grounding.BuildupSourceIds muss eine Lockquelle gefolgt von mindestens einer Taumelquelle angeben.
 messages.status.diagnostic.config.blankRole=WildRoleIds enthält eine leere Rolle.
 messages.status.diagnostic.config.blankValues=ParticleAndSoundIds darf keine leeren Werte enthalten.
 messages.status.diagnostic.config.finiteAltitudeRange=RegionsAndAltitude erfordert endliche MinY <= MaxY.
-messages.status.diagnostic.config.mountModeOptions=Mount.Mode muss eines von NONE, GROUND, AVATAR_FLIGHT sein.
+messages.status.diagnostic.config.mountModeOptions=Mount.Mode muss eines von NONE, GROUND, MOUNTED_FLIGHT sein.
 messages.status.diagnostic.config.weatherModeOptions=WeatherPredicate.Mode muss AnyOf oder AllOf sein.
 messages.status.diagnostic.config.siphonCooldownMinimum=SiphonCooldownMs muss für einen Siphon mindestens {minimum} betragen.
 messages.status.diagnostic.config.lightningPassiveEffect=Blitz erfordert {effect} in PassiveEffects.

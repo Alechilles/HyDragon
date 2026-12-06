@@ -853,13 +853,13 @@ messages.status.diagnostic.config.referencesMissingSpecies=La rencontre {encount
 messages.status.diagnostic.config.wildRoleRequired=WildRoleIds doivent contenir au moins un rôle de dragon adulte.
 messages.status.diagnostic.config.miniwyvernWildRole=Le Miniwyverne est exclusif au Lien d’Âme et ne peut pas être un rôle de dragon adulte sauvage.
 messages.status.diagnostic.config.roleIdMapping=RoleId doit associer la forme à son rôle apprivoisé.
-messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode doit être AVATAR_FLIGHT pour les rencontres en haute altitude.
+messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode doit être MOUNTED_FLIGHT pour les rencontres en haute altitude.
 messages.status.diagnostic.config.globalLimit=Admission.GlobalLimit doit être positif et au moins égal à PerRegionLimit.
 messages.status.diagnostic.config.buildupSources=Grounding.BuildupSourceIds doit déclarer une source d’appât suivie d’au moins une source de déséquilibre.
 messages.status.diagnostic.config.blankRole=WildRoleIds contient un rôle vide.
 messages.status.diagnostic.config.blankValues=ParticleAndSoundIds ne peut pas contenir de valeurs vides.
 messages.status.diagnostic.config.finiteAltitudeRange=RegionsAndAltitude nécessite des valeurs finies pour MinY <= MaxY.
-messages.status.diagnostic.config.mountModeOptions=Mount.Mode doit être l’une des valeurs suivantes : NONE, GROUND, AVATAR_FLIGHT.
+messages.status.diagnostic.config.mountModeOptions=Mount.Mode doit être l’une des valeurs suivantes : NONE, GROUND, MOUNTED_FLIGHT.
 messages.status.diagnostic.config.weatherModeOptions=WeatherPredicate.Mode doit être AnyOf ou AllOf.
 messages.status.diagnostic.config.siphonCooldownMinimum=SiphonCooldownMs doit être au moins égal à {minimum} pour un siphon.
 messages.status.diagnostic.config.lightningPassiveEffect=La foudre nécessite {effect} dans PassiveEffects.

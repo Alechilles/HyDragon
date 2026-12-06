@@ -9,7 +9,7 @@ draft: false
 
 Parent: [Dragon Compendium](/mod/hydragon/dragon-compendium-index) | [Home](/mod/hydragon/)
 
-The Nordic Drake is a high-difficulty fire dragon and the roster's full avatar-flight mount. It rewards careful capture preparation and talent choices that support either aerial travel or direct combat.
+The Nordic Drake is a high-difficulty fire dragon and the roster's full mounted-flight mount. It rewards careful capture preparation and talent choices that support either aerial travel or direct combat.
 
 ## Where to find it
 
@@ -33,9 +33,9 @@ Expect two fire signatures while you fight it:
 
 Do not stand in front of the Drake while it lines up a breath attack. Use cover and keep room to dodge the fireball launches.
 
-## Bonded combat and avatar flight
+## Bonded combat and mounted flight
 
-The bonded Nordic Drake keeps its fireball and flame-breath attacks. It also grants **avatar flight**, letting you ride as the player instead of steering a separate flying creature. Flight uses a **Vigour** resource: boost and climb while it is available, then glide and let it recharge before the next long push.
+The bonded Nordic Drake keeps its fireball and flame-breath attacks. It also grants **mounted flight**, letting you ride as the player instead of steering a separate flying creature. Flight uses a **Vigour** resource: boost and climb while it is available, then glide and let it recharge before the next long push.
 
 ## Leveling and talent identity
 

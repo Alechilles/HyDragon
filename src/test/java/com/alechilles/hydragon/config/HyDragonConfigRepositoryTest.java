@@ -94,8 +94,8 @@ class HyDragonConfigRepositoryTest {
         species.difficultyId = "legendary";
         species.statsAndBehaviorAssetIds = new String[]{"CAE_NordicDrake"};
         species.dropListId = "Drop_NordicDrake";
-        species.mount.mode = "AVATAR_FLIGHT";
-        species.mount.avatarFlightConfigId = "HyDragonNordicDrake";
+        species.mount.mode = "MOUNTED_FLIGHT";
+        species.mount.mountedFlightConfigId = "HyDragonNordicDrake";
         species.capture.resistance = 0.25;
         species.capture.minimumStoneTier = 4;
         species.capture.specialRequirementIds = new String[]{"hydragon:special_encounter_capture_ready"};
@@ -114,7 +114,7 @@ class HyDragonConfigRepositoryTest {
         encounter.regionsAndAltitude.maxY = 320;
         encounter.weatherPredicate.mode = "AnyOf";
         encounter.weatherPredicate.weatherIds = new String[]{"Zone3_Snow_Storm"};
-        encounter.playerEligibility.requiredMountMode = "AVATAR_FLIGHT";
+        encounter.playerEligibility.requiredMountMode = "MOUNTED_FLIGHT";
         encounter.playerEligibility.requiredItemId = "Tamework_Flightmasters_Talisman";
         encounter.admission.chance = 0.08;
         encounter.admission.evaluationCooldownSeconds = 300;

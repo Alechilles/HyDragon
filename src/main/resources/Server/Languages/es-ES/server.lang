@@ -853,13 +853,13 @@ messages.status.diagnostic.config.referencesMissingSpecies=El encuentro {encount
 messages.status.diagnostic.config.wildRoleRequired=WildRoleIds deben contener al menos un rol de dragón adulto.
 messages.status.diagnostic.config.miniwyvernWildRole=Miniwyvern es exclusivo del Vínculo de Alma y no puede ser un rol de dragón adulto salvaje.
 messages.status.diagnostic.config.roleIdMapping=RoleId debe asignar la forma a su rol vinculado.
-messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode debe ser AVATAR_FLIGHT para encuentros a gran altitud.
+messages.status.diagnostic.config.highAltitudeMountMode=PlayerEligibility.RequiredMountMode debe ser MOUNTED_FLIGHT para encuentros a gran altitud.
 messages.status.diagnostic.config.globalLimit=Admission.GlobalLimit debe ser positivo y al menos igual a PerRegionLimit.
 messages.status.diagnostic.config.buildupSources=Grounding.BuildupSourceIds debe declarar una fuente de señuelo seguida de al menos una fuente de tambaleo.
 messages.status.diagnostic.config.blankRole=WildRoleIds contiene un rol vacío.
 messages.status.diagnostic.config.blankValues=ParticleAndSoundIds no puede contener valores vacíos.
 messages.status.diagnostic.config.finiteAltitudeRange=RegionsAndAltitude requiere valores finitos de MinY <= MaxY.
-messages.status.diagnostic.config.mountModeOptions=Mount.Mode debe ser uno de: NONE, GROUND, AVATAR_FLIGHT.
+messages.status.diagnostic.config.mountModeOptions=Mount.Mode debe ser uno de: NONE, GROUND, MOUNTED_FLIGHT.
 messages.status.diagnostic.config.weatherModeOptions=WeatherPredicate.Mode debe ser AnyOf o AllOf.
 messages.status.diagnostic.config.siphonCooldownMinimum=SiphonCooldownMs debe ser como mínimo {minimum} para un sifón.
 messages.status.diagnostic.config.lightningPassiveEffect=Relámpago requiere {effect} en PassiveEffects.

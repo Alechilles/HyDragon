@@ -1,0 +1,22 @@
+{
+  "Type": "Simple",
+  "RunTime": 0.5,
+  "Effects": {
+    "Trails": [
+      {
+        "TrailId": "HyDragon_MountedFlight_Fast_Glide",
+        "TargetNodeName": "R-WingTip",
+        "TargetEntityPart": "Self",
+        "PositionOffset": { "X": 0, "Y": 0, "Z": 0 },
+        "RotationOffset": { "Pitch": 0, "Roll": 0, "Yaw": 0 }
+      },
+      {
+        "TrailId": "HyDragon_MountedFlight_Fast_Glide",
+        "TargetNodeName": "L-WingTip",
+        "TargetEntityPart": "Self",
+        "PositionOffset": { "X": 0, "Y": 0, "Z": 0 },
+        "RotationOffset": { "Pitch": 0, "Roll": 0, "Yaw": 0 }
+      }
+    ]
+  }
+}

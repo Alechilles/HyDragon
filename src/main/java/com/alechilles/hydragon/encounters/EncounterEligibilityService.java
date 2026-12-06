@@ -61,7 +61,7 @@ public final class EncounterEligibilityService {
                         result.value())
                 .map(Decision::allow)
                 .orElseGet(() -> Decision.deny(
-                        "active-avatar-flight-dragon-required"));
+                        "active-mounted-flight-dragon-required"));
     }
 
     private static Decision staticGate(

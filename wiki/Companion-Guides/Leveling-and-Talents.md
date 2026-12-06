@@ -13,7 +13,7 @@ Every bonded companion grows to **level 30**. Each level grants **one talent poi
 
 ## How companions gain experience
 
-Combat awards experience while a companion fights. Some companion families also award passive experience while they are active, so a summoned companion can grow between fights where that family supports it; this is not a universal rule. Nordic Drake instead uses Combat experience and qualified avatar-flight experience, so it does not gain passive summoned-time experience simply for standing summoned.
+Combat awards experience while a companion fights. Some companion families also award passive experience while they are active, so a summoned companion can grow between fights where that family supports it; this is not a universal rule. Nordic Drake instead uses Combat experience and qualified mounted-flight experience, so it does not gain passive summoned-time experience simply for standing summoned.
 
 ## Full-dragon branches
 

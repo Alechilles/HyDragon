@@ -123,7 +123,7 @@ public final class HyDragonDiagnosticText {
             return diagnostic("config.miniwyvernWildRole");
         }
         if (detail.equals("RoleId must map form to its tamed role")) return diagnostic("config.roleIdMapping");
-        if (detail.equals("PlayerEligibility.RequiredMountMode must be AVATAR_FLIGHT for high-altitude encounters")) {
+        if (detail.equals("PlayerEligibility.RequiredMountMode must be MOUNTED_FLIGHT for high-altitude encounters")) {
             return diagnostic("config.highAltitudeMountMode");
         }
         if (detail.equals("Admission.GlobalLimit must be positive and at least PerRegionLimit")) {
@@ -139,7 +139,7 @@ public final class HyDragonDiagnosticText {
         if (detail.equals("RegionsAndAltitude requires finite MinY <= MaxY")) {
             return diagnostic("config.finiteAltitudeRange");
         }
-        if (detail.equals("Mount.Mode must be NONE, GROUND, or AVATAR_FLIGHT")) {
+        if (detail.equals("Mount.Mode must be NONE, GROUND, or MOUNTED_FLIGHT")) {
             return diagnostic("config.mountModeOptions");
         }
         if (detail.equals("WeatherPredicate.Mode must be AnyOf or AllOf")) {

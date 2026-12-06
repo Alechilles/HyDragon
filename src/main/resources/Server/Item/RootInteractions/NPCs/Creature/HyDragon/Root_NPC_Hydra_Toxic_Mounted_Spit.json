@@ -1,0 +1,11 @@
+{
+  "Interactions": [
+    "Hydra_Toxic_Mounted_Spit"
+  ],
+  "Tags": {
+    "Attack": [
+      "Ranged"
+    ]
+  },
+  "RequireNewClick": false
+}

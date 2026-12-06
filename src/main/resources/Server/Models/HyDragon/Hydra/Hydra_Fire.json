@@ -7,7 +7,7 @@
         {
           "Animation": "NPC/HyDragon/Hydra/Animations/Rainshoot.blockyanim",
           "Looping": false,
-          "SoundEventId": "SFX_HyDragon_NordicDrake_Avatar_Fireball_Launch",
+          "SoundEventId": "SFX_HyDragon_NordicDrake_Mounted_Fireball_Launch",
           "Speed": 0.5
         }
       ],

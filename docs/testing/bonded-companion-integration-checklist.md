@@ -27,7 +27,7 @@ Do not perform release preparation or publishing for this checklist.
 
 1. Create a new world. Do not restore, migrate, or repair a world used by the older command-roster/bonded-vessel builds.
 2. Give the tester one `HyDragon_Dragon_Horn`, an Ancient Draconic Stone, a Wyvern Egg, the current full/mini revival materials, elemental essences, and Tamework's Flightmaster's Talisman.
-3. Prepare at least two eligible full dragons. Use a normal dragon for the basic loop and a Nordic Drake for the avatar-flight encounter check.
+3. Prepare at least two eligible full dragons. Use a normal dragon for the basic loop and a Nordic Drake for the mounted-flight encounter check.
 4. Run `/hydragon status`. The required feature gates should be available and should not name a bonded-database blocker.
 5. Run `/tw debugdb status`. Bonded readiness should be mutation-ready. Do not use generic replacement-persistence readiness as the bonded action gate.
 
@@ -220,14 +220,14 @@ Positive control:
 2. Carry `Tamework_Flightmasters_Talisman`.
 3. Enter the configured Zone 3 glacial/mountain environment between Y 180 and 320 during heavy snow/storm conditions and allow the encounter evaluation interval.
 
-Expected: eligibility can succeed only for that active avatar-flight full-dragon profile in the candidate world.
+Expected: eligibility can succeed only for that active mounted-flight full-dragon profile in the candidate world.
 
 Negative controls:
 
 - store the Nordic Drake and repeat: stored profile does not qualify;
 - use a dead full-dragon profile: dead does not qualify;
 - leave only an active Miniwyvern: wrong family does not qualify;
-- use an active non-avatar-flight full dragon: wrong mount mode does not qualify;
+- use an active non-mounted-flight full dragon: wrong mount mode does not qualify;
 - remove Talisman access: required item check denies;
 - use an active lease in another world: wrong-world lease does not qualify.
 

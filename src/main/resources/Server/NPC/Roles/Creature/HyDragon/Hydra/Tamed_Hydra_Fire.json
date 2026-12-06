@@ -65,8 +65,8 @@
     "MountMode": {
       "Compute": "MountMode"
     },
-    "AvatarFlightConfig": {
-      "Compute": "AvatarFlightConfig"
+    "MountedFlightConfig": {
+      "Compute": "MountedFlightConfig"
     },
     "CanBreedPair": true,
     "IsMemory": true,
@@ -210,9 +210,9 @@
       "Value": "",
       "Description": "Tamework mount controller override. Empty preserves native mounting."
     },
-    "AvatarFlightConfig": {
+    "MountedFlightConfig": {
       "Value": "",
-      "Description": "TwAvatarFlightConfig asset id used when MountMode is TameworkAvatarFlight."
+      "Description": "TwMountedFlightConfig asset id used when MountMode is TameworkMountedFlight."
     },
     "NameTranslationKey": {
       "Value": "server.npcRoles.Tamed_Hydra_Fire.name",

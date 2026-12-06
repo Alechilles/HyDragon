@@ -35,8 +35,8 @@ The plugin must not replace static spawning or crafting that these asset systems
 - **HYD-CONT-006:** The v1 full-dragon roster MUST include Hydra, Nordic Drake, and Rock Drake tiers T1/T2/T3. Miniwyvern is a separate Soul Bond companion, not a full-dragon encounter or capture role.
 - **HYD-CONT-007:** Every full-dragon species/difficulty MUST declare stable role IDs, tamed-role mapping, stats, behavior package, rarity, spawn definition, capture resistance, minimum stone tier, mount mode, drops, and special eligibility requirements.
 - **HYD-CONT-008:** Every full dragon intended for capture MUST have a complete tamed role exposing supported Tamework follow/hold/defend/attack/recall/home commands. No wild role may enter a capture allowlist without a validated tamed-role mapping.
-- **HYD-CONT-009:** Each species MUST explicitly select `NONE`, `GROUND`, or `AVATAR_FLIGHT` mount mode. Hydra and suitable Rock Drakes SHOULD provide ground mounting; Nordic Drake MUST retain its validated `TameworkAvatarFlight` integration.
-- **HYD-CONT-010:** Avatar flight MUST use Tamework's Flightmaster's Talisman exclusively. HyDragon MUST NOT declare or document another flight mod dependency.
+- **HYD-CONT-009:** Each species MUST explicitly select `NONE`, `GROUND`, or `MOUNTED_FLIGHT` mount mode. Hydra and suitable Rock Drakes SHOULD provide ground mounting; Nordic Drake MUST retain its validated `TameworkMountedFlight` integration.
+- **HYD-CONT-010:** Mounted flight MUST use Tamework's Flightmaster's Talisman exclusively. HyDragon MUST NOT declare or document another flight mod dependency.
 
 ### Spawning and special encounters
 
@@ -54,7 +54,7 @@ The plugin must not replace static spawning or crafting that these asset systems
 | Content | Implemented state | Release verification focus |
 | --- | --- | --- |
 | Hydra | Wild/tamed roles, species data, combat, drops, capture mapping, ordinary spawn, and ground-mount policy | Mount behavior, drop balance, and spawn conditions in game |
-| Nordic Drake | Wild/tamed roles, species data, combat, capture mapping, Zone 3 forest spawn, and `TameworkAvatarFlight` config | Avatar flight using only Tamework's Flightmaster's Talisman |
+| Nordic Drake | Wild/tamed roles, species data, combat, capture mapping, Zone 3 forest spawn, and `TameworkMountedFlight` config | Mounted flight using only Tamework's Flightmaster's Talisman |
 | Rock Drake T1/T2/T3 | Wild/tamed roles, capture declarations, commands, cave spawning, mount policy, and tier metadata | Tier balance, commands, spawning, and mounting in game |
 | Miniwyvern | Stored bonded Soul Bond provisioning, seven archetypes, production wild spawning disabled, and ordinary capture denied | Once-only entitlement, bonded family limits, extension continuity, and ability safety |
 | Draconic Stones | Iron, Thorium, Cobalt, Adamantium, and Ancient tiers with altar-only recipes | Tier eligibility, probability, consume-on-roll behavior, durable stored capture, and cooldown |
@@ -159,8 +159,8 @@ DifficultyId
 StatsAndBehaviorAssetIds
 DropListId
 Mount:
-  mode                 NONE | GROUND | AVATAR_FLIGHT
-  avatarFlightConfigId nullable
+  mode                 NONE | GROUND | MOUNTED_FLIGHT
+  mountedFlightConfigId nullable
 Capture:
   resistance
   minimumStoneTier
@@ -197,10 +197,10 @@ Spawn assets may vary weight by difficulty/rarity and supported moon/light condi
 The species definition determines mounting; role assets implement it:
 
 - `GROUND`: configure mountable role, anchor, animation, collision, and movement behavior.
-- `AVATAR_FLIGHT`: configure `MountMode: TameworkAvatarFlight`, a valid Tamework avatar-flight config, model/camera offsets, animations, rider visual, VFX, and audio.
+- `MOUNTED_FLIGHT`: configure `MountMode: TameworkMountedFlight`, a valid Tamework mounted-flight config, model/camera offsets, animations, rider visual, VFX, and audio.
 - `NONE`: do not expose a Mount interaction.
 
-Hydra's ground-mount declaration and tamed-role interaction are aligned in the implementation. The Nordic Drake avatar-flight integration remains the reference and release verification tests it with the Flightmaster's Talisman.
+Hydra's ground-mount declaration and tamed-role interaction are aligned in the implementation. The Nordic Drake mounted-flight integration remains the reference and release verification tests it with the Flightmaster's Talisman.
 
 ## 10. Spawn compatibility
 
@@ -217,7 +217,7 @@ Hydra's ground-mount declaration and tamed-role interaction are aligned in the i
 - The five `server.lang` catalogs have identical key sets and placeholder signatures, load without parser errors, and show reviewed English, Brazilian Portuguese, German, French, and Spanish values for every HyDragon player-facing string.
 - Hydra and each Rock Drake tier spawn only in their configured ordinary pools; Rock Drake tiers resolve to their dedicated cave beacons, Nordic Drake appears through the Zone 3 forest predator pool, and Miniwyvern never appears through production spawning.
 - Every capture-eligible wild role resolves to one valid tamed role and species capture record.
-- Ground mounts do not require the Flightmaster's Talisman; every avatar-flight mount does, and no external flight-mod item is queried.
+- Ground mounts do not require the Flightmaster's Talisman; every mounted-flight mount does, and no external flight-mod item is queried.
 - `WorldNPCSpawn`/`BeaconNPCSpawn` tests cover environment/weight/time/moon/light/altitude/proximity fields without plugin duplication.
 - Patch validation confirms the sole Nordic Drake spawn operation is an `Insert` into `/NPCs`, guarded by the `NordicDrake` role ID. The two uniquely named Hydra world-spawn assets and three uniquely named Rock Drake beacon assets are validated separately for their independent conditions and shared beacon limits.
 - Nordic Drake has no plugin encounter configuration or capture-special requirement.
@@ -230,7 +230,7 @@ Hydra's ground-mount declaration and tamed-role interaction are aligned in the i
 4. The Draconic Altar owns the Draconic Stone, Soul Bond, and revitalization recipes instead of `Arcanebench`.
 5. Nordic Drake uses one additive Patchwork entry in the Zone 3 forest predator pool; Hydra uses two dedicated all-day world-spawn assets with independent lunar weight tuning; Rock Drake T1/T2/T3 use three dedicated volcanic-cave beacon assets.
 6. Tamed Rock Drake roles and their capture mappings are present together.
-7. Nordic Drake appears as an uncommon Zone 3 forest spawn and retains its avatar-flight behavior.
+7. Nordic Drake appears as an uncommon Zone 3 forest spawn and retains its mounted-flight behavior.
 8. Miniwyvern is excluded from capture configs and production spawning; Soul Bond is its exclusive creation path.
 9. Ground-mount declarations and interactions are represented consistently in species configuration.
 10. Nordic flight uses Tamework's Flightmaster's Talisman; no third-party flight dependency is declared or documented.
@@ -244,6 +244,6 @@ No release artifact may retain a reference to a replaced pre-release identifier.
 | D0 | Direct English canonical-ID cleanup, complete canonical item set, and five complete locale catalogs | Identifier/localization/config validation | [Plugin architecture](plugin-architecture.md) A0-A2 |
 | D1 | Draconic Altar and recipes | None beyond validation | Current Hytale `CraftingRecipe` contract; exact `0.5.6` profile validation pending |
 | D2 | Complete tamed roles, commands, drops, ordinary spawns | Species repository | Tamework 3.0.0 capture policy and bonded companion capability |
-| D3 | Ground/avatar-flight content and verification | Talisman capability/status messaging | Tamework avatar flight |
+| D3 | Ground/mounted-flight content and verification | Talisman capability/status messaging | Tamework mounted flight |
 | D4 | Nordic Drake additive Patchwork patch plus dedicated Hydra world-spawn and Rock Drake beacon assets | None | [Patchwork spawn-patch contract](../integration/patchwork-spawn-patches-contract.md) |
 | D5 | Balance and polish | Telemetry/diagnostics-driven tuning | D0-D4 |

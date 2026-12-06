@@ -236,6 +236,6 @@ The old HyDragon population-group assets are intentionally absent because bonded
 - A compatible but bonded-unavailable Tamework produces feature-specific diagnostics and no generic mutation.
 - Full dragons and Miniwyverns use the same roster ID but independent family policy.
 - HyDragon local persistence contains entitlement/saga/encounter authority only; Miniwyvern domain data uses bonded extension CAS.
-- Dynamic encounter eligibility accepts only a confirmed `ACTIVE` full-dragon profile with an exact lease in the candidate world and an avatar-flight role.
+- Dynamic encounter eligibility accepts only a confirmed `ACTIVE` full-dragon profile with an exact lease in the candidate world and an mounted-flight role.
 - No active bonded runtime path uses generic command-family, population, timed-summon, profile-data, paid-command-revival, or replacement-persistence evidence.
 - Clean tests, packaged verification, and [fresh-world acceptance](../testing/bonded-companion-integration-checklist.md) pass before release.

@@ -15,7 +15,7 @@
       "PointCost": 1,
       "Effects": [
         {
-          "EffectKey": "AvatarFlightVigourCapacityMultiplier",
+          "EffectKey": "MountedFlightVigourCapacityMultiplier",
           "Multiplier": 1.15
         }
       ]
@@ -33,7 +33,7 @@
       ],
       "Effects": [
         {
-          "EffectKey": "AvatarFlightVigourRechargeRateMultiplier",
+          "EffectKey": "MountedFlightVigourRechargeRateMultiplier",
           "Multiplier": 1.15
         }
       ]
@@ -51,7 +51,7 @@
       ],
       "Effects": [
         {
-          "EffectKey": "AvatarFlightForwardBoostCostMultiplier",
+          "EffectKey": "MountedFlightForwardBoostCostMultiplier",
           "Multiplier": 0.88
         }
       ]
@@ -69,7 +69,7 @@
       ],
       "Effects": [
         {
-          "EffectKey": "AvatarFlightGlideSinkMultiplier",
+          "EffectKey": "MountedFlightGlideSinkMultiplier",
           "Multiplier": 0.86
         }
       ]
@@ -87,7 +87,7 @@
       ],
       "Effects": [
         {
-          "EffectKey": "AvatarFlightForwardBoostImpulseMultiplier",
+          "EffectKey": "MountedFlightForwardBoostImpulseMultiplier",
           "Multiplier": 1.15
         }
       ]
@@ -106,11 +106,11 @@
       ],
       "Effects": [
         {
-          "EffectKey": "AvatarFlightVigourCapacityMultiplier",
+          "EffectKey": "MountedFlightVigourCapacityMultiplier",
           "Multiplier": 1.1
         },
         {
-          "EffectKey": "AvatarFlightClimbLiftMultiplier",
+          "EffectKey": "MountedFlightClimbLiftMultiplier",
           "Multiplier": 1.12
         }
       ]

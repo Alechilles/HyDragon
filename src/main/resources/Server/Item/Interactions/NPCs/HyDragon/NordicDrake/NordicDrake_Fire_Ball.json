@@ -15,7 +15,7 @@
       "Effects": {
         "ItemPlayerAnimationsId": "NordicDrake_Default",
         "ItemAnimationId": "ChargeShoot",
-        "WorldSoundEventId": "SFX_HyDragon_NordicDrake_Avatar_Fireball_Roar"
+        "WorldSoundEventId": "SFX_HyDragon_NordicDrake_Mounted_Fireball_Roar"
       },
       "RunTime": 0.8
     },
@@ -49,7 +49,7 @@
     {
       "Type": "Simple",
       "Effects": {
-        "WorldSoundEventId": "SFX_HyDragon_NordicDrake_Avatar_Fireball_Launch"
+        "WorldSoundEventId": "SFX_HyDragon_NordicDrake_Mounted_Fireball_Launch"
       },
       "RunTime": 0
     },

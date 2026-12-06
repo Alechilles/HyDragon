@@ -24,7 +24,7 @@ final class ActiveBondedDragonResolverTest {
     void resolvesOnlyAnActiveFullDragonProjectionInTheCandidateWorld() throws Exception {
         ActiveBondedDragonResolver resolver = new ActiveBondedDragonResolver();
         HyDragonConfigRepository.Snapshot configs = snapshot(
-                species("hydragon:nordic", "Nordic_Tamed", "AVATAR_FLIGHT"));
+                species("hydragon:nordic", "Nordic_Tamed", "MOUNTED_FLIGHT"));
         BondedCompanionProfileView eligible = profile(
                 "profile-eligible", OWNER, ActiveBondedDragonResolver.FULL_DRAGON_FAMILY,
                 "Nordic_Tamed", BondedCompanionStateView.ACTIVE, "Default", UUID.randomUUID());
@@ -38,7 +38,7 @@ final class ActiveBondedDragonResolverTest {
     void rejectsWrongRosterFamilyOwnerStateWorldAndUnconfirmedProjection() throws Exception {
         ActiveBondedDragonResolver resolver = new ActiveBondedDragonResolver();
         HyDragonConfigRepository.Snapshot configs = snapshot(
-                species("hydragon:nordic", "Nordic_Tamed", "AVATAR_FLIGHT"));
+                species("hydragon:nordic", "Nordic_Tamed", "MOUNTED_FLIGHT"));
 
         List<BondedCompanionProfileView> ineligible = List.of(
                 profile("wrong-roster", OWNER, "hydragon:full_dragons", "Nordic_Tamed",
@@ -58,11 +58,11 @@ final class ActiveBondedDragonResolverTest {
     }
 
     @Test
-    void requiresAConfiguredAvatarFlightRoleAndSelectsDeterministically() throws Exception {
+    void requiresAConfiguredMountedFlightRoleAndSelectsDeterministically() throws Exception {
         ActiveBondedDragonResolver resolver = new ActiveBondedDragonResolver();
         HyDragonConfigRepository.Snapshot configs = snapshot(
                 species("hydragon:ground", "Ground_Tamed", "GROUND"),
-                species("hydragon:nordic", "Nordic_Tamed", "AVATAR_FLIGHT"));
+                species("hydragon:nordic", "Nordic_Tamed", "MOUNTED_FLIGHT"));
         List<BondedCompanionProfileView> profiles = List.of(
                 profile("profile-z", OWNER, ActiveBondedDragonResolver.FULL_DRAGON_FAMILY,
                         "Nordic_Tamed", BondedCompanionStateView.ACTIVE, "Default", UUID.randomUUID()),
@@ -128,8 +128,8 @@ final class ActiveBondedDragonResolverTest {
         set(species, "difficultyId", "T3");
         set(species, "dropListId", id + "_drops");
         set(species.getMount(), "mode", mountMode);
-        if ("AVATAR_FLIGHT".equals(mountMode)) {
-            set(species.getMount(), "avatarFlightConfigId", id + "_flight");
+        if ("MOUNTED_FLIGHT".equals(mountMode)) {
+            set(species.getMount(), "mountedFlightConfigId", id + "_flight");
         }
         set(species.getPresentation(), "localizationPrefix", id + ".name");
         return species;

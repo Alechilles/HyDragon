@@ -28,9 +28,9 @@ public final class DragonSpeciesConfig
                     (settings, value) -> settings.mode = value,
                     settings -> settings.mode)
             .add()
-            .<String>append(new KeyedCodec<>("AvatarFlightConfigId", Codec.STRING),
-                    (settings, value) -> settings.avatarFlightConfigId = value,
-                    settings -> settings.avatarFlightConfigId)
+            .<String>append(new KeyedCodec<>("MountedFlightConfigId", Codec.STRING),
+                    (settings, value) -> settings.mountedFlightConfigId = value,
+                    settings -> settings.mountedFlightConfigId)
             .add()
             .build();
 
@@ -184,17 +184,17 @@ public final class DragonSpeciesConfig
     public SpawnSettings getSpawn() { return spawn; }
     public PresentationSettings getPresentation() { return presentation; }
 
-    /** Mount mode and optional avatar-flight profile. */
+    /** Mount mode and optional mounted-flight profile. */
     public static final class MountSettings {
         String mode = "NONE";
-        String avatarFlightConfigId;
+        String mountedFlightConfigId;
 
         private List<String> validate() {
             List<String> errors = new ArrayList<>();
             MountMode parsed = getMode();
-            if (parsed == null) errors.add("Mount.Mode must be NONE, GROUND, or AVATAR_FLIGHT");
-            if (parsed == MountMode.AVATAR_FLIGHT && blank(avatarFlightConfigId)) {
-                errors.add("Mount.AvatarFlightConfigId is required for AVATAR_FLIGHT");
+            if (parsed == null) errors.add("Mount.Mode must be NONE, GROUND, or MOUNTED_FLIGHT");
+            if (parsed == MountMode.MOUNTED_FLIGHT && blank(mountedFlightConfigId)) {
+                errors.add("Mount.MountedFlightConfigId is required for MOUNTED_FLIGHT");
             }
             return errors;
         }
@@ -208,8 +208,8 @@ public final class DragonSpeciesConfig
             }
         }
 
-        @Nullable public String getAvatarFlightConfigId() {
-            return blank(avatarFlightConfigId) ? null : avatarFlightConfigId.trim();
+        @Nullable public String getMountedFlightConfigId() {
+            return blank(mountedFlightConfigId) ? null : mountedFlightConfigId.trim();
         }
     }
 
@@ -253,7 +253,7 @@ public final class DragonSpeciesConfig
         public List<String> getModelIds() { return List.of(modelIds.clone()); }
     }
 
-    public enum MountMode { NONE, GROUND, AVATAR_FLIGHT }
+    public enum MountMode { NONE, GROUND, MOUNTED_FLIGHT }
 
     private static void requireNamespaced(List<String> errors, String field, String value) {
         if (blank(value) || value.indexOf(':') <= 0 || value.endsWith(":")) {

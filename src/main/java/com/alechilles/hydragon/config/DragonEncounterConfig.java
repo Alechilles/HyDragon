@@ -274,8 +274,8 @@ public final class DragonEncounterConfig
 
         private List<String> validate() {
             List<String> errors = new ArrayList<>();
-            if (!trim(requiredMountMode).equals("AVATAR_FLIGHT")) {
-                errors.add("PlayerEligibility.RequiredMountMode must be AVATAR_FLIGHT for high-altitude encounters");
+            if (!trim(requiredMountMode).equals("MOUNTED_FLIGHT")) {
+                errors.add("PlayerEligibility.RequiredMountMode must be MOUNTED_FLIGHT for high-altitude encounters");
             }
             if (blank(requiredItemId)) errors.add("PlayerEligibility.RequiredItemId is required");
             return errors;

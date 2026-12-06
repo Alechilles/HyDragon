@@ -1,0 +1,10 @@
+{
+  "Parent": "SFX_Attn_Quiet",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/HyDragon/NordicDrake/Mounted_Fireball_Launch.ogg"
+      ]
+    }
+  ]
+}

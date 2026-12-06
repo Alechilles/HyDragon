@@ -15,18 +15,18 @@ HyDragon has two kinds of travel companion: ground-mounted full dragons and full
 
 The standard Hydra and every Rock Drake are **ground mounts**. They carry you across terrain but do not switch into an airborne avatar. Rock Drakes share their boulder attack identity; the Hydra keeps its ice attacks. Use [Dragon Command Flute](/mod/hydragon/dragon-command-flute) commands to recall a ground mount before a steep climb or a tight cave.
 
-## Avatar-flight mounts
+## Mounted-flight mounts
 
 | Companion | Flight experience |
 |---|---|
-| **Nordic Drake** | Full avatar flight with fire abilities and a dedicated flight talent branch. |
+| **Nordic Drake** | Full mounted flight with fire abilities and a dedicated flight talent branch. |
 | **Winged Toxic Hydra** | A separate airborne Toxic Hydra mode with toxic ranged and breath abilities. |
 
-Avatar flight changes your riding view and movement; you are flying as the companion rather than directing a separate wild creature. Summon your dragon, select the **Flightmaster's Talisman**, then **crouch and interact** with the dragon to mount.
+Mounted flight changes your riding view and movement; you are flying as the companion rather than directing a separate wild creature. Summon your dragon, select the **Flightmaster's Talisman**, then **crouch and interact** with the dragon to mount.
 
 ## Flight controls
 
-Nordic Drake and Winged Toxic Hydra share these avatar-flight controls. The mouse buttons and keys below assume default bindings.
+Nordic Drake and Winged Toxic Hydra share these mounted-flight controls. The mouse buttons and keys below assume default bindings.
 
 | Action | Control |
 |---|---|

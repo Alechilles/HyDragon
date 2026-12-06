@@ -370,7 +370,7 @@ def require_files(errors: list[str]) -> None:
         "Server/Tamework/Companion/HyDragonNordicDrake.json",
         "Server/Tamework/BondedCompanions/Rosters/HyDragonFullDragons.json",
         "Server/Tamework/BondedCompanions/Rosters/HyDragonMiniwyvern.json",
-        "Server/Patchwork/Patches/HyDragonRoles/Tamed_NordicDrake_AvatarFlight.json",
+        "Server/Patchwork/Patches/HyDragonRoles/Tamed_NordicDrake_MountedFlight.json",
         "Server/Tamework/CapturePolicies/HyDragonHydra.json",
         "Server/Tamework/CapturePolicies/HyDragonNordicDrake.json",
         "Server/Tamework/CapturePolicies/HyDragonRockDrakeT1.json",
@@ -1057,9 +1057,9 @@ def validate_domain_references(
         presentation = species.get("Presentation", {})
         fields["Presentation.ModelIds"] = presentation.get("ModelIds", []) if isinstance(presentation, dict) else []
         mount = species.get("Mount", {})
-        avatar = mount.get("AvatarFlightConfigId") if isinstance(mount, dict) else None
+        avatar = mount.get("MountedFlightConfigId") if isinstance(mount, dict) else None
         if avatar:
-            fields["Mount.AvatarFlightConfigId"] = [avatar]
+            fields["Mount.MountedFlightConfigId"] = [avatar]
         for field, references in fields.items():
             for reference in references:
                 if not isinstance(reference, str) or reference not in known_assets:
@@ -1143,12 +1143,12 @@ def validate_release_content_contracts(parsed: dict[Path, object], errors: list[
     if len(set(expected_drop_ids)) != 3:
         fail(errors, "Rock Drake tier drop-list IDs must be distinct")
 
-    flight_patch_path = RESOURCE_ROOT / "Server/Patchwork/Patches/HyDragonRoles/Tamed_NordicDrake_AvatarFlight.json"
+    flight_patch_path = RESOURCE_ROOT / "Server/Patchwork/Patches/HyDragonRoles/Tamed_NordicDrake_MountedFlight.json"
     flight_patch = parsed.get(flight_patch_path)
     flight_operations = flight_patch.get("Operations", []) if isinstance(flight_patch, dict) else []
     expected_flight_values = {
-        "MountMode": "TameworkAvatarFlight",
-        "AvatarFlightConfig": "HyDragonNordicDrake",
+        "MountMode": "TameworkMountedFlight",
+        "MountedFlightConfig": "HyDragonNordicDrake",
     }
     if not any(
         isinstance(operation, dict)
@@ -1157,16 +1157,16 @@ def validate_release_content_contracts(parsed: dict[Path, object], errors: list[
         and operation.get("Value") == expected_flight_values
         for operation in flight_operations
     ):
-        fail(errors, "Nordic Drake must receive Tamework avatar-flight role wiring through its clean patch asset")
-    avatar_config = parsed.get(RESOURCE_ROOT / "Server/Tamework/AvatarFlight/HyDragonNordicDrake.json")
-    model = avatar_config.get("Model") if isinstance(avatar_config, dict) else None
-    if not isinstance(avatar_config, dict) or avatar_config.get("Enabled") is not True \
-            or not isinstance(model, dict) or model.get("ModelId") != "NordicDrake_AvatarFlight":
-        fail(errors, "HyDragonNordicDrake must be an enabled avatar-flight config using its authored model")
+        fail(errors, "Nordic Drake must receive Tamework mounted-flight role wiring through its clean patch asset")
+    flight_config = parsed.get(RESOURCE_ROOT / "Server/Tamework/MountedFlight/HyDragonNordicDrake.json")
+    model = flight_config.get("Model") if isinstance(flight_config, dict) else None
+    if not isinstance(flight_config, dict) or flight_config.get("Enabled") is not True \
+            or not isinstance(model, dict) or model.get("ModelId") != "NordicDrake_MountedFlight":
+        fail(errors, "HyDragonNordicDrake must be an enabled mounted-flight config using its authored model")
     nordic_species = parsed.get(RESOURCE_ROOT / "Server/HyDragon/DragonSpecies/NordicDrake.json")
     mount = nordic_species.get("Mount") if isinstance(nordic_species, dict) else None
-    if mount != {"Mode": "AVATAR_FLIGHT", "AvatarFlightConfigId": "HyDragonNordicDrake"}:
-        fail(errors, "Nordic Drake species must select the HyDragonNordicDrake avatar-flight config")
+    if mount != {"Mode": "MOUNTED_FLIGHT", "MountedFlightConfigId": "HyDragonNordicDrake"}:
+        fail(errors, "Nordic Drake species must select the HyDragonNordicDrake mounted-flight config")
     nordic_policy = parsed.get(RESOURCE_ROOT / "Server/Tamework/CapturePolicies/HyDragonNordicDrake.json")
     if not isinstance(nordic_policy, dict) or nordic_policy.get("Requirements", []) != []:
         fail(errors, "Nordic Drake capture policy must not require an encounter phase")

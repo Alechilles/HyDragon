@@ -145,7 +145,7 @@ class HyDragonStatusFormatterTest {
                         "server.messages.status.diagnostic.config.between", null),
                 new ConfigDiagnosticCase("SiphonCooldownMs must be at least 3000 for a siphon",
                         "server.messages.status.diagnostic.config.siphonCooldownMinimum", null),
-                new ConfigDiagnosticCase("Mount.Mode must be NONE, GROUND, or AVATAR_FLIGHT",
+                new ConfigDiagnosticCase("Mount.Mode must be NONE, GROUND, or MOUNTED_FLIGHT",
                         "server.messages.status.diagnostic.config.mountModeOptions", null),
                 new ConfigDiagnosticCase("WeatherPredicate.Mode must be AnyOf or AllOf",
                         "server.messages.status.diagnostic.config.weatherModeOptions", null));

@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-/** Selects a confirmed active avatar-flight dragon from the shared bonded roster. */
+/** Selects a confirmed active mounted-flight dragon from the shared bonded roster. */
 public final class ActiveBondedDragonResolver {
     public static final String DRAGON_HORN_ROSTER = "hydragon:dragon_horn";
     public static final String FULL_DRAGON_FAMILY = "hydragon:full_dragons";
@@ -33,22 +33,22 @@ public final class ActiveBondedDragonResolver {
         Objects.requireNonNull(profiles, "profiles");
         if (!configs.isValid()) return Optional.empty();
 
-        Set<String> avatarFlightRoles = avatarFlightRoles(configs);
+        Set<String> mountedFlightRoles = mountedFlightRoles(configs);
         return profiles.stream()
                 .filter(Objects::nonNull)
                 .filter(profile -> matchesAuthority(profile, ownerUuid, world))
-                .filter(profile -> avatarFlightRoles.contains(profile.roleId()))
+                .filter(profile -> mountedFlightRoles.contains(profile.roleId()))
                 .map(BondedCompanionProfileView::profileId)
                 .min(String::compareTo);
     }
 
-    private static Set<String> avatarFlightRoles(
+    private static Set<String> mountedFlightRoles(
             HyDragonConfigRepository.Snapshot configs) {
         Set<String> roles = new HashSet<>();
         for (DragonSpeciesConfig species : configs.species().values()) {
             if (species != null
                     && species.getMount().getMode()
-                    == DragonSpeciesConfig.MountMode.AVATAR_FLIGHT) {
+                    == DragonSpeciesConfig.MountMode.MOUNTED_FLIGHT) {
                 roles.addAll(species.getTamedRoleIdByWildRole().values());
             }
         }

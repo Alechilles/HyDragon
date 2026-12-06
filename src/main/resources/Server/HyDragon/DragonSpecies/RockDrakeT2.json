@@ -5,7 +5,7 @@
   "DifficultyId": "uncommon",
   "StatsAndBehaviorAssetIds": [ "CAE_RockDrake", "Root_NPC_RockDrake_Attack" ],
   "DropListId": "Drop_RockDrake_T2",
-  "Mount": { "Mode": "GROUND", "AvatarFlightConfigId": null },
+  "Mount": { "Mode": "GROUND", "MountedFlightConfigId": null },
   "Capture": {
     "Resistance": 0.10,
     "MinimumStoneTier": 2,

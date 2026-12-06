@@ -99,10 +99,10 @@ The high-altitude encounter lists the owner's shared Horn roster and selects a p
 - family is `hydragon:full_dragons`;
 - state is `ACTIVE`;
 - an exact live lease exists in the candidate world;
-- the tamed role maps to a species whose mount mode is `AVATAR_FLIGHT`;
+- the tamed role maps to a species whose mount mode is `MOUNTED_FLIGHT`;
 - the player can access `Tamework_Flightmasters_Talisman`.
 
-Stored/dead profiles, Miniwyverns, wrong-world leases, missing live UUIDs, and non-avatar-flight roles do not qualify.
+Stored/dead profiles, Miniwyverns, wrong-world leases, missing live UUIDs, and non-mounted-flight roles do not qualify.
 
 ## Prohibited fallbacks
 

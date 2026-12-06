@@ -19,7 +19,7 @@
     "SourceTypeId": "hydragon.rain_toxic_hazard"
   },
   "Effects": {
-    "WorldSoundEventId": "SFX_HyDragon_NordicDrake_Avatar_Fireball_Launch",
+    "WorldSoundEventId": "SFX_HyDragon_NordicDrake_Mounted_Fireball_Launch",
     "Particles": [
       {
         "TargetEntityPart": "Entity",

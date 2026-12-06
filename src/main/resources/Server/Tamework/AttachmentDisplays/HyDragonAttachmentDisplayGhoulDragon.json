@@ -7,7 +7,7 @@
       "AppliesTo": {
         "ModelIds": [
           "GhoulDragon",
-          "GhoulDragon_AvatarFlight"
+          "GhoulDragon_MountedFlight"
         ],
         "RoleIds": [
           "GhoulDragon",

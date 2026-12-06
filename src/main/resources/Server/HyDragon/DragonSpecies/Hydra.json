@@ -9,7 +9,7 @@
   "DifficultyId": "epic",
   "StatsAndBehaviorAssetIds": [ "CAE_Hydra", "Root_NPC_Hydra_Attack" ],
   "DropListId": "Drop_Hydra",
-  "Mount": { "Mode": "GROUND", "AvatarFlightConfigId": null },
+  "Mount": { "Mode": "GROUND", "MountedFlightConfigId": null },
   "Capture": {
     "Resistance": 0.20,
     "MinimumStoneTier": 3,

@@ -13,8 +13,8 @@
   ],
   "DropListId": "Drop_GhoulDragon",
   "Mount": {
-    "Mode": "AVATAR_FLIGHT",
-    "AvatarFlightConfigId": "HyDragonGhoulDragon"
+    "Mode": "MOUNTED_FLIGHT",
+    "MountedFlightConfigId": "HyDragonGhoulDragon"
   },
   "Capture": {
     "Resistance": 0.25,
@@ -31,7 +31,7 @@
     "LocalizationPrefix": "server.npcRoles.GhoulDragon.name",
     "ModelIds": [
       "GhoulDragon",
-      "GhoulDragon_AvatarFlight"
+      "GhoulDragon_MountedFlight"
     ]
   }
 }

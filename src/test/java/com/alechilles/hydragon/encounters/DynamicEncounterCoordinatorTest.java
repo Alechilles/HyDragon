@@ -197,7 +197,7 @@ class DynamicEncounterCoordinatorTest {
     }
 
     @Test
-    void weatherAndAvatarFlightEligibilityFailClosedAndRecover() throws Exception {
+    void weatherAndMountedFlightEligibilityFailClosedAndRecover() throws Exception {
         TameworkApi api = api(new AtomicBoolean(false));
         HyDragonStateStore store = stateStore();
         DragonEncounterConfig definition = encounterConfig();
@@ -214,7 +214,7 @@ class DynamicEncounterCoordinatorTest {
                 candidate(Set.of(EncounterEligibilityService.FLIGHTMASTERS_TALISMAN_ITEM_ID)), true).allowed());
 
         set(species.getMount(), "mode", "GROUND");
-        assertEquals("active-avatar-flight-dragon-required", eligibility.evaluate(
+        assertEquals("active-mounted-flight-dragon-required", eligibility.evaluate(
                 definition, snapshot(definition, species),
                 candidate(Set.of(EncounterEligibilityService.FLIGHTMASTERS_TALISMAN_ITEM_ID)), true).reason());
 
@@ -710,7 +710,7 @@ class DynamicEncounterCoordinatorTest {
         set(config.getRegionsAndAltitude(), "maxY", 300.0D);
         set(config.getWeatherPredicate(), "mode", "AnyOf");
         set(config.getWeatherPredicate(), "weatherIds", new String[] { "storm" });
-        set(config.getPlayerEligibility(), "requiredMountMode", "AVATAR_FLIGHT");
+        set(config.getPlayerEligibility(), "requiredMountMode", "MOUNTED_FLIGHT");
         set(config.getPlayerEligibility(), "requiredItemId",
                 EncounterEligibilityService.FLIGHTMASTERS_TALISMAN_ITEM_ID);
         set(config.getAdmission(), "chance", 1.0D);
@@ -741,8 +741,8 @@ class DynamicEncounterCoordinatorTest {
         set(species, "tamedRoleIdByWildRole", Map.of("Nordic_Wild", "Nordic_Tamed"));
         set(species, "difficultyId", "T3");
         set(species, "dropListId", "Nordic_Drops");
-        set(species.getMount(), "mode", "AVATAR_FLIGHT");
-        set(species.getMount(), "avatarFlightConfigId", "NordicFlight");
+        set(species.getMount(), "mode", "MOUNTED_FLIGHT");
+        set(species.getMount(), "mountedFlightConfigId", "NordicFlight");
         set(species.getPresentation(), "localizationPrefix", "npc.nordic");
         assertTrue(species.validate().isEmpty(), species.validate().toString());
         return species;

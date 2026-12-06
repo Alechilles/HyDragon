@@ -5,7 +5,7 @@
     {
       "Id": "hydragon-nordic-drake-skin",
       "AppliesTo": {
-        "ModelIds": ["NordicDrake", "NordicDrake_AvatarFlight"],
+        "ModelIds": ["NordicDrake", "NordicDrake_MountedFlight"],
         "RoleIds": ["NordicDrake", "Tamed_NordicDrake"]
       },
       "Sets": {
