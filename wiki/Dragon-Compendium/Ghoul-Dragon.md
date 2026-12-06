@@ -21,7 +21,7 @@ Ghoul Dragons keep their skin after capture. The four appearances are Brilliant 
 
 ## Flight and progression
 
-Use the **Flightmaster's Talisman** to mount and fly. Launch, boost, glide, airbrake, and Vigour work like the other major flying companions. Mounted flight has no ranged combat abilities.
+Use the **Flightmaster's Talisman** to mount and fly. Launch, boost, glide, braking, and Vigour work like the other major flying companions. Mounted flight has no ranged combat abilities.
 
 Combat and mounted flight award experience, up to level 30. Talents support aerial travel, melee damage, health and protection, and longer summons with shorter cooldowns.
 
