@@ -5058,6 +5058,25 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "id": "155",
+                  "name": "Mount-Attachment",
+                  "position": {"x": -9.44, "y": 45.12, "z": 204.04},
+                  "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+                  "shape": {
+                    "type": "none",
+                    "offset": {"x": 0, "y": 0, "z": 0},
+                    "stretch": {"x": 1, "y": 1, "z": 1},
+                    "settings": {
+                      "isPiece": false
+                    },
+                    "textureLayout": {},
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": false,
+                    "shadingMode": "flat"
+                  }
                 }
               ]
             },
