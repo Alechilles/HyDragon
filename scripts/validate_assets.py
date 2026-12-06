@@ -1057,9 +1057,9 @@ def validate_domain_references(
         presentation = species.get("Presentation", {})
         fields["Presentation.ModelIds"] = presentation.get("ModelIds", []) if isinstance(presentation, dict) else []
         mount = species.get("Mount", {})
-        avatar = mount.get("MountedFlightConfigId") if isinstance(mount, dict) else None
-        if avatar:
-            fields["Mount.MountedFlightConfigId"] = [avatar]
+        flight_config_id = mount.get("MountedFlightConfigId") if isinstance(mount, dict) else None
+        if flight_config_id:
+            fields["Mount.MountedFlightConfigId"] = [flight_config_id]
         for field, references in fields.items():
             for reference in references:
                 if not isinstance(reference, str) or reference not in known_assets:

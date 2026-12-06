@@ -30,10 +30,10 @@ final class GhoulDragonAssetCodecTest {
     }
 
     @Test
-    void avatarCameraDecodesUsingEngineCameraNodeValues() throws Exception {
+    void flightModelCameraDecodesUsingEngineCameraNodeValues() throws Exception {
         ExtraInfo info = new ExtraInfo(ExtraInfo.UNSET_VERSION, ValidationResults::new);
         var camera = CameraSettings.CODEC.decode(read(
-                "Models/HyDragon/GhoulDragon/GhoulDragon_AvatarFlight.json").getDocument("Camera"), info);
+                "Models/HyDragon/GhoulDragon/GhoulDragon_MountedFlight.json").getDocument("Camera"), info);
         CameraSettings.CODEC.validate(camera, info);
         info.getValidationResults().logOrThrowValidatorExceptions(HytaleLogger.getLogger());
     }
