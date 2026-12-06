@@ -8,7 +8,9 @@
   },
   "DamageEffects": {
     "Knockback": {
-      "Force": 4.0,
+      "Type": "Radial",
+      "Force": 4,
+      "Angle": 180,
       "VelocityType": "Add"
     },
     "WorldParticles": [

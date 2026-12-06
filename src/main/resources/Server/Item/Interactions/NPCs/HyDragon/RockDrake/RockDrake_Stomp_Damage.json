@@ -8,9 +8,8 @@
   },
   "DamageEffects": {
     "Knockback": {
+      "Type": "Angled",
       "Force": 0.2,
-      "RelativeX": 0,
-      "RelativeZ": -2,
       "VelocityY": 15,
       "VelocityType": "Set"
     },
