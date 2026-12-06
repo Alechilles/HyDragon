@@ -6,6 +6,7 @@ All notable player-facing changes to HyDragon are documented here.
 
 - Runs on Hytale Update 8 (0.8, including the pre-releases) as well as Update 7 (0.7) from one jar. Use Alec's Tamework 5.x on 0.7 and 6.x on 0.8.
 - Hytale 0.5 and 0.6 are no longer supported.
+- The Hydra and Rock Drake models have the rider seat point that Hytale 0.8 uses.
 
 ## 1.5.0 - Companion Inspect - 2026-11-10
 
