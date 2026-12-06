@@ -28,12 +28,15 @@ class ManifestCompatibilityTest {
 
         SemverRange range = SemverRange.fromString(serverVersionRange);
 
-        // This branch targets Hytale 0.8 only: its NPC API does not exist on 0.7.
+        // One jar serves Hytale 0.7 and 0.8, including the 0.8 pre-releases.
+        assertAccepted(range, "0.7.0");
+        assertAccepted(range, "0.7.7");
+        assertAccepted(range, "0.8.0-pre.1");
         assertAccepted(range, "0.8.0-pre.8");
         assertAccepted(range, "0.8.0");
         assertAccepted(range, "0.8.3");
-        assertRejected(range, "0.7.7");
-        assertRejected(range, "0.8.0-pre.7");
+        assertRejected(range, "0.6.8");
+        assertRejected(range, "0.9.0-pre.1");
         assertRejected(range, "0.9.0");
     }
 
