@@ -9,11 +9,11 @@ draft: false
 
 Parent: [Companion Guides](/mod/hydragon/companion-guides-index) | [Home](/mod/hydragon/)
 
-HyDragon has two kinds of travel companion: ground-mounted full dragons and full dragons that let you fly as the rider avatar.
+HyDragon has two kinds of travel companion: full dragons you ride on the ground, and full dragons you ride into the air.
 
 ## Ground mounts
 
-The standard Hydra and every Rock Drake are **ground mounts**. They carry you across terrain but do not switch into an airborne avatar. Rock Drakes share their boulder attack identity; the Hydra keeps its ice attacks. Use [Dragon Command Flute](/mod/hydragon/dragon-command-flute) commands to recall a ground mount before a steep climb or a tight cave.
+The standard Hydra and every Rock Drake are **ground mounts**. They carry you across terrain but do not fly. Rock Drakes share their boulder attack identity; the Hydra keeps its ice attacks. Use [Dragon Command Flute](/mod/hydragon/dragon-command-flute) commands to recall a ground mount before a steep climb or a tight cave.
 
 ## Mounted-flight mounts
 
@@ -22,21 +22,26 @@ The standard Hydra and every Rock Drake are **ground mounts**. They carry you ac
 | **Nordic Drake** | Full mounted flight with fire abilities and a dedicated flight talent branch. |
 | **Winged Toxic Hydra** | A separate airborne Toxic Hydra mode with toxic ranged and breath abilities. |
 
-Mounted flight changes your riding view and movement; you are flying as the companion rather than directing a separate wild creature. Summon your dragon, select the **Flightmaster's Talisman**, then **crouch and interact** with the dragon to mount.
+In mounted flight you ride the dragon itself and steer it, with a camera that follows from behind. Summon your dragon, select the **Flightmaster's Talisman**, then **crouch and interact** with the dragon to mount.
 
 ## Flight controls
 
-Nordic Drake and Winged Toxic Hydra share these mounted-flight controls. The mouse buttons and keys below assume default bindings.
+Nordic Drake and Winged Toxic Hydra share these mounted-flight controls. The keys below are the defaults; you can rebind each one in the game's key settings, under the flight entries.
 
 | Action | Control |
 |---|---|
-| **Charge and launch** | While mounted on the ground, hold crouch to charge, then release to launch. |
-| **Flap upward** | Left-click (primary action). |
-| **Airbrake** | Right-click (secondary action). |
-| **Forward boost** | Press **Q** (Ability 1). |
-| **Dismount** | Press **F** (interact). This also dismounts immediately while airborne. |
+| **Move on the ground** | Your movement keys. Sprint runs, the walk key walks. |
+| **Charge and launch** | On the ground, hold jump to charge, then release to launch. A tap is a hop. |
+| **Climb** | Hold jump in the air. |
+| **Descend** | Hold crouch. |
+| **Speed up and brake** | Forward speeds up. Back slows you down, then flies backward. |
+| **Forward boost** | Press **Q**, or sprint in the air. |
+| **Abilities** | **E** and **R**. The dragon aims along your camera. |
+| **Look around** | Hold **C** to look without steering. |
+| **Switch view** | The switch camera key changes between the follow camera and the rider's view. |
+| **Dismount** | Press **F** (interact). |
 
-Steer with your movement controls and look direction. Glide between flaps and boosts, and watch your **Vigour** so you have energy for the next climb or escape. Land before dismounting if you want to stay on the ground.
+Steer with your look direction: the dragon turns to where you look. Glide between climbs and boosts, and watch your **Vigour** so you have energy for the next climb or escape. Land before you dismount.
 
 The standard Hydra and Rock Drakes remain ground mounts.
 

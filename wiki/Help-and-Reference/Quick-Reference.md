@@ -32,8 +32,8 @@ The stone column is a practical progression, not a hard minimum. Every eligible 
 |---|---|---|---|
 | [Hydra](/mod/hydragon/hydra) | Ice ball and ice rain | Ground mount | [Mounts and Flight](/mod/hydragon/mounts-and-flight) |
 | [Fire Hydra](/mod/hydragon/fire-hydra) | Fireballs and burning rain | Ground mount | [Mounts and Flight](/mod/hydragon/mounts-and-flight) |
-| [Toxic Hydra](/mod/hydragon/toxic-hydra) | Toxic bolts, poison breath, poison clouds, and aerial attacks | Ground mode plus Winged Toxic Hydra avatar flight | [Toxic Hydra](/mod/hydragon/toxic-hydra) |
-| [Nordic Drake](/mod/hydragon/nordic-drake) | Fireballs and flame breath | Avatar flight | [Mounts and Flight](/mod/hydragon/mounts-and-flight) |
+| [Toxic Hydra](/mod/hydragon/toxic-hydra) | Toxic bolts, poison breath, poison clouds, and aerial attacks | Ground mode plus Winged Toxic Hydra mounted flight | [Toxic Hydra](/mod/hydragon/toxic-hydra) |
+| [Nordic Drake](/mod/hydragon/nordic-drake) | Fireballs and flame breath | Mounted flight | [Mounts and Flight](/mod/hydragon/mounts-and-flight) |
 | [Rock Drakes](/mod/hydragon/rock-drakes) | Boulder attacks | Ground mount | [Rock Drakes](/mod/hydragon/rock-drakes) |
 | [Soulbound Miniwyvern](/mod/hydragon/soulbound-miniwyvern) | Projectiles and swoops; form effects vary | Ground or air companion locomotion, not a player mount | [Dragon Command Flute](/mod/hydragon/dragon-command-flute) |
 
