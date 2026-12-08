@@ -2,7 +2,7 @@
 
 All notable player-facing changes to HyDragon are documented here.
 
-## Unreleased
+## 2.0.0 - Update 8 and Mounted Flight - 2026-12-08
 
 - Needs Hytale Update 8 (0.8) and Alec's Tamework! 6.0.0 or newer. HyDragon 1.5.0 stays the version for Hytale 0.7.
 - Flying a dragon or Hydra uses Tamework's mounted flight: you ride the real creature instead of turning into it, with a follow camera and rebindable flight keys. Hold the Flightmaster's Talisman when you mount.
