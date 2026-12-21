@@ -39,11 +39,12 @@ public final class MiniwyvernAuraMarkedTargetDamageSystem extends DamageEventSys
             @Nonnull Damage damage) {
         if (!(damage.getSource() instanceof Damage.EntitySource source)) return;
         Ref<EntityStore> sourceRef = source.getRef();
+        // Projectiles, deployables and effects can deal damage after their owner is gone or in another
+        // world, and reading a component through such a reference crashes the world.
+        if (!MiniwyvernOwnerAuraDamageSystem.isLiveRef(sourceRef) || sourceRef.getStore() != store) return;
         Ref<EntityStore> targetRef = chunk.getReferenceTo(index);
-        PlayerRef player = sourceRef == null
-                ? null : store.getComponent(sourceRef, PlayerRef.getComponentType());
-        UUIDComponent ownerIdentity = sourceRef == null
-                ? null : store.getComponent(sourceRef, UUIDComponent.getComponentType());
+        PlayerRef player = store.getComponent(sourceRef, PlayerRef.getComponentType());
+        UUIDComponent ownerIdentity = store.getComponent(sourceRef, UUIDComponent.getComponentType());
         EffectControllerComponent targetController =
                 chunk.getComponent(index, EffectControllerComponent.getComponentType());
         MiniwyvernOwnerAuraRegistry.Aura aura = ownerIdentity == null ? null
@@ -56,7 +57,7 @@ public final class MiniwyvernAuraMarkedTargetDamageSystem extends DamageEventSys
         boolean healing = damage.getCause() != null && "healing".equalsIgnoreCase(damage.getCause().getId());
         if (!shouldModify(damage.isCancelled(), damage.getAmount(),
                 MiniwyvernOwnerAuraDamageSystem.isLiveRef(sourceRef),
-                sourceRef != null && sourceRef.equals(targetRef), blocked, healing,
+                sourceRef.equals(targetRef), blocked, healing,
                 playerSource, markedTarget)) return;
         damage.setAmount(increasedOwnerDamage(
                 damage.getAmount(), aura.ownerDamageToAffectedFraction()));

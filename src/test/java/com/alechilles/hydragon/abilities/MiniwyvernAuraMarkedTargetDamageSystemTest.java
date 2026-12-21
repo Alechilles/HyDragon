@@ -4,9 +4,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.hypixel.hytale.component.ComponentRegistry;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import org.junit.jupiter.api.Test;
 
 class MiniwyvernAuraMarkedTargetDamageSystemTest {
+    @Test
+    void ignoresDamageWhoseAttackerIsAlreadyGone() {
+        MiniwyvernAuraMarkedTargetDamageSystem system =
+                new MiniwyvernAuraMarkedTargetDamageSystem(new MiniwyvernOwnerAuraRegistry());
+        Damage damage = new Damage(new Damage.EntitySource(
+                new Ref<>(null, ComponentRegistry.UNASSIGNED_INDEX)), 0, 12.0F);
+
+        // No world objects are supplied: a stale attacker must be rejected before any component read.
+        system.handle(0, null, null, null, damage);
+
+        assertEquals(12.0F, damage.getAmount());
+    }
+
     @Test
     void appliesTheLiveOwnerBonus() {
         assertEquals(110.0F,

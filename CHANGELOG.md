@@ -2,6 +2,12 @@
 
 All notable player-facing changes to HyDragon are documented here.
 
+## Unreleased
+
+### Fixed
+
+- A world no longer crashes with "Invalid entity reference!" when a projectile or deployable deals damage after the one who used it is gone, for example after they died or left.
+
 ## 2.0.0 - Update 8 and Mounted Flight - 2026-12-08
 
 - Needs Hytale Update 8 (0.8) and Alec's Tamework! 6.0.0 or newer. HyDragon 1.5.0 stays the version for Hytale 0.7.
