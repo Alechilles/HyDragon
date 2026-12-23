@@ -2,7 +2,7 @@
 
 All notable player-facing changes to HyDragon are documented here.
 
-## Unreleased
+## 2.0.1 - World Crash Fix - 2026-12-23
 
 ### Fixed
 
